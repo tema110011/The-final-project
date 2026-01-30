@@ -1,0 +1,53 @@
+server:
+  port: 8080
+
+
+
+#sql:
+
+ # init:
+
+  #  mode: always
+
+spring:
+  #sql:
+ #   init:
+#      mode: always
+  datasource:
+    username: root
+    password: art150691
+    url: jdbc:mysql://localhost:3306/search_engine?useSSL=false&requireSSL=false&allowPublicKeyRetrieval=true
+  jpa:
+    hibernate:
+      ddl-auto: create
+ #     ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+
+indexing-settings:
+  sites:
+    - url: https://sendel.ru
+      name: test
+#    - url: https://www.lenta.ru
+#      name: Лента.ру
+#    - url: https://www.skillbox.ru
+#      name: Skillbox
+#    - url: http://example.com
+#     name: ТЕСТ
+    - url: http://quotes.toscrape.com
+      name: Скрапер
+ #   - url: https://rostelecom.dominternet.ru
+#      name: Ростелеком
+#    - url: https://www.playback.ru
+ #     name: PlayBack.Ru
+
+crawler:
+  user-agents:
+    - "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"
+    - "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)"
+    - "Mozilla/5.0 (X11; Linux x86_64)"
+
+#  userAgent: "Mozilla/5.0 (Windows; U; WindowsNT 5.1; en-US; rv1.8.1.6) Gecko/20070725 Firefox/2.0.0.6"
+  referrer: "http://www.google.com"
